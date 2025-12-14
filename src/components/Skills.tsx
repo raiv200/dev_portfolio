@@ -1,42 +1,45 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { skills } from '../data/constants';
+import AwsIcon from '../assets/aws-icon.png';
+import VercelIcon from '../assets/vercel-icon.png';
+import ExpressIcon from '../assets/express-icon.png';
+import NextjsIcon from '../assets/nextjs-icon.png';
 
-// Helper function to get simple icon URLs based on skill name
-const getIconSlug = (name: string): string => {
-  const map: { [key: string]: string } = {
-    "React": "react",
-    "TypeScript": "typescript",
-    "Tailwind CSS": "tailwindcss",
-    "Next.js": "nextdotjs",
-    "Framer Motion": "framermotion",
-    "Redux": "redux",
-    "Node.js": "nodedotjs",
-    "Express": "express",
-    "Python": "python",
-    "FastAPI": "fastapi",
-    "GraphQL": "graphql",
-    "PostgreSQL": "postgresql",
-    "MongoDB": "mongodb",
-    "Redis": "redis",
-    "Prisma": "prisma",
-    "Git": "git",
-    "Docker": "docker",
-    "AWS": "amazonaws",
-    "Vercel": "vercel",
-    "Jest": "jest",
-    "CI/CD": "githubactions", // Using GitHub Actions as a proxy for CI/CD icon
-    "HTML": "html5",
-    "CSS": "css3",
-    "Bootstrap": "bootstrap"
-  };
-  
-  return map[name] || name.toLowerCase().replace(/[^a-z0-9]/g, '');
+// Updated the skill mapping to include name and localPath properties
+const skillIconMap: { [key: string]: { name: string; localIcon?: string } } = {
+  "React": { name: "react" },
+  "TypeScript": { name: "typescript" },
+  "Tailwind CSS": { name: "tailwindcss" },
+  "Next.js": { name: "nextdotjs" ,localIcon:NextjsIcon},
+  "Framer Motion": { name: "framermotion" },
+  "Redux": { name: "redux" },
+  "Node.js": { name: "nodedotjs" },
+  "Express": { name: "express", localIcon: ExpressIcon },
+  "Python": { name: "python" },
+  "FastAPI": { name: "fastapi" },
+  "GraphQL": { name: "graphql" },
+  "PostgreSQL": { name: "postgresql" },
+  "MongoDB": { name: "mongodb" },
+  "Redis": { name: "redis" },
+  "Prisma": { name: "prisma" },
+  "Git": { name: "git" },
+  "Docker": { name: "docker" },
+  "AWS": { name: "amazonaws", localIcon: AwsIcon },
+  "Vercel": { name: "vercel" ,localIcon:VercelIcon},
+  "Jest": { name: "jest" },
+  "CI/CD": { name: "githubactions" },
+  "HTML": { name: "html5" },
+  "CSS": { name: "css3" },
+  "Bootstrap": { name: "bootstrap" }
 };
 
+
+
 const SkillCard: React.FC<{ name: string }> = ({ name }) => {
-  const iconUrl = `https://cdn.simpleicons.org/${getIconSlug(name)}`;
-  
+  const skillIcon = skillIconMap[name];
+  const iconUrl = skillIcon?.localIcon || `https://cdn.simpleicons.org/${skillIcon?.name}`;
+
   return (
     <div className="group flex items-center gap-4 p-4 rounded-xl bg-neutral-900/50 border border-neutral-800 hover:border-emerald-500/30 hover:bg-neutral-900 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-900/10">
       {/* Icon Container - Square with border radius as requested */}
@@ -44,7 +47,7 @@ const SkillCard: React.FC<{ name: string }> = ({ name }) => {
         <img 
           src={iconUrl} 
           alt={`${name} icon`}
-          className="w-5 h-5 transition-all duration-300"
+          className="w-6 h-6 transition-all duration-300"
           onError={(e) => {
             // Fallback for missing icons
             (e.target as HTMLImageElement).style.display = 'none';

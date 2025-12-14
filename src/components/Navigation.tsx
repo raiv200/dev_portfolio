@@ -37,7 +37,7 @@ const Navigation: React.FC = () => {
       <div className="fixed top-6 left-0 right-0 z-50 hidden md:flex justify-center pointer-events-none">
         <nav className="pointer-events-auto bg-neutral-900/70 backdrop-blur-xl border border-white/5 rounded-2xl px-3 py-2 shadow-2xl shadow-black/50 flex items-center gap-2 w-auto min-w-[400px] justify-between">
           <div className="pl-4 pr-2 font-bold text-neutral-300 tracking-tight">
-            {personalInfo.name.split(' ')[0]}<span className="text-emerald-500">.</span>
+            {personalInfo.name}<span className="text-emerald-500">.</span>
           </div>
           <div className="flex items-center gap-1">
             {navItems.map((item) => {

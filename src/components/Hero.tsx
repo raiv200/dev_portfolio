@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { personalInfo, socialLinks } from '../data/constants';
-import { Download, Github, Linkedin, Mail, ArrowRight, Terminal } from 'lucide-react';
+import { Download, Mail, ArrowRight, Terminal } from 'lucide-react';
+import { FaGithub,FaLinkedin } from "react-icons/fa6";
+
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Hero: React.FC = () => {
@@ -24,7 +26,7 @@ const Hero: React.FC = () => {
       <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-teal-500/5 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Increased horizontal padding: px-8 md:px-20 lg:px-32 */}
-      <div className="max-w-[1600px] mx-auto px-8 md:px-20 lg:px-32 w-full grid lg:grid-cols-2 gap-16 items-center relative z-10">
+      <div className="max-w-[1600px] mx-auto px-8 md:px-20 lg:px-32 w-full grid lg:grid-cols-2 gap-32 items-center relative z-10">
         
         {/* Left Column: Text Info */}
         <motion.div
@@ -40,7 +42,7 @@ const Hero: React.FC = () => {
             Available for hire
           </div>
 
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight leading-[1.1]">
+          <h1 className="text-4xl md:text-6xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-[1.1]">
             <span className="whitespace-nowrap">
               Building{' '}
               {/* Dynamic Text */}
@@ -63,7 +65,7 @@ const Hero: React.FC = () => {
             <span className="block mt-2">experiences.</span>
           </h1>
           
-          <p className="text-neutral-400 text-lg leading-relaxed max-w-xl mb-10">
+          <p className="text-neutral-400 text-[15px] leading-relaxed max-w-xl mb-10">
             I'm <span className="text-white font-medium">{personalInfo.name}</span>, a {personalInfo.title} based in {personalInfo.location}. 
             {personalInfo.bio}
           </p>
@@ -86,13 +88,13 @@ const Hero: React.FC = () => {
           </div>
 
           <div className="mt-12 flex items-center gap-6">
-             <a href={socialLinks.github || "#"} className="text-neutral-500 hover:text-white transition-colors">
-                <Github size={24} />
+             <a href={socialLinks.github || "#"} target="_blank" className="text-neutral-500 hover:text-white transition-colors">
+                <FaGithub size={24} />
              </a>
-             <a href={socialLinks.linkedin || "#"} className="text-neutral-500 hover:text-white transition-colors">
-                <Linkedin size={24} />
+             <a href={socialLinks.linkedin || "#"} target="_blank" className="text-neutral-500 hover:text-white transition-colors">
+                <FaLinkedin size={24} />
              </a>
-             <a href={`mailto:${personalInfo.email}`} className="text-neutral-500 hover:text-white transition-colors">
+             <a href={`mailto:${personalInfo.email}`}  className="text-neutral-500 hover:text-white transition-colors">
                 <Mail size={24} />
              </a>
           </div>
