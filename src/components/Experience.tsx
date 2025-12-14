@@ -33,7 +33,7 @@ const Experience: React.FC = () => {
             >
               {/* Timeline Dot */}
               <div className="absolute -left-[5px] top-6 w-2.5 h-2.5 rounded-full bg-[#050505] border border-emerald-500 z-10">
-                <div className="absolute inset-0 bg-emerald-500/20 rounded-full animate-ping"></div>
+                <div className="absolute inset-0 bg-emerald-500 rounded-full animate-ping"></div>
               </div>
               
               <div className="group relative p-6 rounded-2xl bg-neutral-900/40 border border-neutral-800 hover:border-emerald-500/30 hover:bg-neutral-900/60 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-900/10">
